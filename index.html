@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Option 1 Détaillée - Application Le Sultan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #F8F9FA;
+            color: #080F0F;
+            overflow-x: hidden;
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            scroll-snap-align: start;
+            position: relative;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .content-wrapper {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 30px;
+            color: #494949;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 30px;
+            color: #494949;
+            text-align: center;
+        }
+
+        h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        p, li, body, strong, em, span {
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .subtitle {
+            font-family: 'Open Sans', sans-serif;
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            color: #494949;
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: 300;
+        }
+
+        /* Phone Mock Container */
+        .phone-container {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .phone-mock {
+            width: 340px;
+            height: 720px;
+            background: white;
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phone-mock::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 25px;
+            background: #080F0F;
+            border-radius: 0 0 15px 15px;
+            z-index: 10;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #f8f9fa;
+            border-radius: 30px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 40px 20px 80px;
+        }
+
+        .phone-header {
+            background: #080F0F;
+            color: white;
+            padding: 15px;
+            border-radius: 12px 12px 0 0;
+            margin: -40px -20px 20px;
+            padding-top: 45px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .phone-header .logo {
+            width: 80px;
+            height: auto;
+            margin-bottom: 12px;
+        }
+
+        .phone-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .phone-header p {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        /* Tab Bar */
+        .tab-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-top: 1px solid #e0e0e0;
+            border-radius: 0 0 30px 30px;
+        }
+
+        .tab-item {
+            font-family: 'Open Sans', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 11px;
+            color: #898989;
+        }
+
+        .tab-item.active {
+            color: #A52422;
+        }
+
+        .tab-item .material-icons {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #080F0F;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-icon {
+            width: 32px;
+            height: 32px;
+            background: #A52422;
+            color: #080F0F;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quick-action-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .quick-action {
+            font-family: 'Open Sans', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px;
+            background: #F8F9FA;
+            border-radius: 12px;
+            font-size: 11px;
+            text-align: center;
+            color: #A52422;
+        }
+
+        .quick-action .material-icons {
+            font-size: 28px;
+            margin-bottom: 4px;
+        }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-card .material-icons {
+            font-size: 48px;
+            color: #A52422;
+            margin-bottom: 20px;
+        }
+
+        .info-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #080F0F;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .info-card p {
+            font-family: 'Open Sans', sans-serif;
+            color: #898989;
+            line-height: 1.6;
+        }
+
+        /* List Styles */
+        .feature-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .feature-list li {
+            font-family: 'Open Sans', sans-serif;
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            color: #080F0F;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4caf50;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Schedule List */
+        .schedule-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .schedule-icon {
+            width: 40px;
+            height: 40px;
+            background: #A0B4BF;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .schedule-text {
+            flex: 1;
+        }
+
+        .schedule-text h6 {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .schedule-text p {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 11px;
+            color: #898989;
+        }
+
+        /* Architecture Diagram */
+        .architecture-diagram {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .layer {
+            margin: 30px 0;
+            padding: 20px;
+            border-left: 4px solid #A0B4BF;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .layer h4 {
+            font-family: 'Playfair Display', serif;
+            color: #A52422;
+            margin-bottom: 15px;
+        }
+
+        .layer p {
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        /* Flow Diagram */
+        .flow-box {
+            font-family: 'Open Sans', sans-serif;
+            background: white;
+            border: 2px solid #A0B4BF;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .flow-box h3, .flow-box h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .flow-arrow {
+            text-align: center;
+            color: #A52422;
+            font-size: 24px;
+            margin: 10px 0;
+        }
+
+        /* Checklist grid for Architecture slide */
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-top: 32px;
+        }
+
+        .nav-bar-image {
+            display: block;
+            margin: 60px auto 0;
+            max-width: 400px;
+            width: 100%;
+            height: auto;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+            border-radius: 30px;
+        }
+
+        /* Material Design 3 Timeline */
+        .md3-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 40px auto;
+            padding-left: 60px;
+        }
+
+        .md3-timeline::before {
+            content: '';
+            position: absolute;
+            left: 27px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #A0B4BF 0%, #A52422 100%);
+            border-radius: 2px;
+        }
+
+        .md3-timeline-item {
+            position: relative;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .md3-timeline-dot {
+            position: absolute;
+            left: -60px;
+            top: 8px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: white;
+            border: 4px solid #A0B4BF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.15);
+            z-index: 2;
+        }
+
+        .md3-timeline-item:nth-child(even) .md3-timeline-dot {
+            border-color: #A52422;
+        }
+
+        .md3-timeline-dot .material-icons {
+            font-size: 28px;
+            color: #A0B4BF;
+        }
+
+        .md3-timeline-item:nth-child(even) .md3-timeline-dot .material-icons {
+            color: #A52422;
+        }
+
+        .md3-timeline-card {
+            flex: 1;
+            background: white;
+            border-radius: 16px;
+            padding: 20px 24px;
+            box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        .md3-timeline-card:hover {
+            box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+            transform: translateX(4px);
+        }
+
+        .md3-timeline-time {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            color: #A52422;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .md3-timeline-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #080F0F;
+            margin-bottom: 12px;
+        }
+
+        .md3-timeline-content {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 14px;
+            color: #080F0F;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .md3-timeline-action {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 13px;
+            color: #A52422;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            background: rgba(165, 36, 34, 0.08);
+            border-radius: 8px;
+            border-left: 3px solid #A52422;
+            margin-top: 12px;
+        }
+
+        .md3-timeline-action .material-icons {
+            font-size: 18px;
+        }
+
+        .checklist-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        .checklist-card:hover {
+            box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+        }
+
+        .checklist-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checklist-card h4 .material-icons {
+            font-size: 26px;
+        }
+
+        .checklist-card p {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 15px;
+            color: #898989;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .checklist-card ul {
+            list-style: none;
+        }
+
+        .checklist-card li {
+            font-family: 'Open Sans', sans-serif;
+            padding: 10px 0;
+            font-size: 13px;
+            color: #080F0F;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            border-bottom: 1px solid #D9DDDF;
+        }
+
+        .checklist-card li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-card li .material-icons {
+            font-size: 18px;
+            color: #A52422;
+            flex-shrink: 0;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .phone-container {
+                gap: 20px;
+            }
+
+            .phone-mock {
+                width: 300px;
+                height: 640px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .checklist-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .md3-timeline {
+                padding-left: 40px;
+            }
+
+            .md3-timeline::before {
+                left: 19px;
+            }
+
+            .md3-timeline-dot {
+                left: -40px;
+                width: 40px;
+                height: 40px;
+            }
+
+            .md3-timeline-dot .material-icons {
+                font-size: 20px;
+            }
+
+            .md3-timeline-card {
+                padding: 16px 20px;
+            }
+
+            .md3-timeline-title {
+                font-size: 16px;
+            }
+
+            .md3-timeline-content {
+                font-size: 13px;
+            }
+        }
+
+        /* Cover Slide */
+        .cover-slide {
+            position: relative;
+            background-image: url('Projects/Le-Sultan-App/photos/01.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .cover-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 40px;
+        }
+
+        .cover-logo {
+            width: 180px;
+            height: auto;
+            margin-bottom: 60px;
+            filter: brightness(0) invert(1);
+        }
+
+        .cover-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            color: white;
+        }
+
+        .cover-subtitle {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 24px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .cover-badge {
+            display: inline-block;
+            padding: 12px 32px;
+            background: #A52422;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            .cover-title {
+                font-size: 48px;
+            }
+
+            .cover-subtitle {
+                font-size: 18px;
+            }
+
+            .cover-logo {
+                width: 140px;
+                margin-bottom: 40px;
+            }
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+        }
+
+        .highlight-box {
+            background: rgba(102, 126, 234, 0.1);
+            border-left: 4px solid #A0B4BF;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .wireframe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .wireframe-box {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .wireframe-box h4 {
+            color: #A52422;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: #A0B4BF;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .notification-badge {
+            background: #f44336;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .status-bar {
+            background: #A0B4BF;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 13px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">21</span>
+    </div>
+
+    <!-- COVER SLIDE -->
+    <section class="slide cover-slide">
+        <div class="content-wrapper">
+            <div class="cover-content">
+                <img src="Projects/Le-Sultan-App/photos/whitelogo.svg" alt="Le Sultan" class="cover-logo">
+                <h1 class="cover-title">L'app Le Sultan<br>Votre Compagnon de Séjour</h1>
+                <p class="cover-subtitle">L'expérience client réinventée</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 1: Titre -->
+    <section class="slide">
+        <div class="content-wrapper">
+            <h1>MySultan: la Guest App pratique!</h1>
+            <p class="subtitle">Les axes de réflexion qui ont guidé notre conception de l'app</p>
+            <div class="info-grid">
+                <div class="info-card">
+                    <span class="material-icons">psychology</span>
+                    <h3>Philosophie de Design</h3>
+                    <p>Une application qui anticipe les besoins des clients à chaque moment de leur séjour, guidant intuitivement leur expérience du check-in au départ.</p>
+                </div>
+                <div class="info-card">
+                    <span class="material-icons">timeline</span>
+                    <h3>Approche Temporelle</h3>
+                    <p>Le contenu s'adapte dynamiquement selon l'heure, le jour du séjour, la météo, et les préférences du client pour une pertinence maximale.</p>
+                </div>
+                <div class="info-card">
+                    <span class="material-icons">family_restroom</span>
+                    <h3>Optimisé Familles</h3>
+                    <p>Conçu spécifiquement pour les familles avec enfants, le profil client dominant du Sultan, avec accès rapide aux infos club enfants et activités.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 2: Architecture de l'Information -->
+    <section class="slide">
+        <div class="content-wrapper">
+            <h2>Architecture de l'Information</h2>
+            <p class="subtitle">Organisation des 4 onglets principaux</p>
+
+            <div class="checklist-grid">
+                <div class="checklist-card">
+                    <h4 style="color: #A0B4BF;"><span class="material-icons" style="color: #A0B4BF; font-size: 52px;">today</span> ONGLET 1 : AUJOURD'HUI</h4>
+                    <p><strong>Objectif :</strong> Montrer ce qui est pertinent MAINTENANT</p>
+                    <ul>
+                        <li><span class="material-icons">check_circle</span> Message de bienvenue personnalisé</li>
+                        <li><span class="material-icons">check_circle</span> Progression du séjour (Jour X de Y)</li>
+                        <li><span class="material-icons">check_circle</span> Météo & température actuelle</li>
+                        <li><span class="material-icons">check_circle</span> Événements en cours</li>
+                        <li><span class="material-icons">check_circle</span> Actions rapides (4 boutons)</li>
+                        <li><span class="material-icons">check_circle</span> Prochains événements</li>
+                        <li><span class="material-icons">check_circle</span> Suggestions personnalisées</li>
+                    </ul>
+                </div>
+
+                <div class="checklist-card">
+                    <h4 style="color: #A52422;"><span class="material-icons" style="color: #A52422; font-size: 52px;">explore</span> ONGLET 2 : EXPLORER</h4>
+                    <p><strong>Objectif :</strong> Organisation par motivation émotionnelle</p>
+                    <ul>
+                        <li><span class="material-icons">check_circle</span> Pour les Enfants (club, TATA, poney)</li>
+                        <li><span class="material-icons">check_circle</span> Détente & Ressourcement (spa, plage)</li>
+                        <li><span class="material-icons">check_circle</span> Aventure (médina, marchés)</li>
+                        <li><span class="material-icons">check_circle</span> Gastronomie (restaurants, menus)</li>
+                        <li><span class="material-icons">check_circle</span> Sport & Loisirs (tennis, golf, piscine)</li>
+                    </ul>
+                </div>
+
+                <div class="checklist-card">
+                    <h4 style="color: #898989;"><span class="material-icons" style="color: #898989; font-size: 52px;">support_agent</span> ONGLET 3 : DEMANDER</h4>
+                    <p><strong>Objectif :</strong> Faciliter toutes les demandes de service</p>
+                    <ul>
+                        <li><span class="material-icons">check_circle</span> Barre de recherche intelligente</li>
+                        <li><span class="material-icons">check_circle</span> "Populaire maintenant"</li>
+                        <li><span class="material-icons">check_circle</span> Ménage (serviettes, nettoyage)</li>
+                        <li><span class="material-icons">check_circle</span> Transport (taxi, navette, location)</li>
+                        <li><span class="material-icons">check_circle</span> Restauration (réservations, room service)</li>
+                        <li><span class="material-icons">check_circle</span> Spa & Bien-être</li>
+                        <li><span class="material-icons">check_circle</span> Support technique</li>
+                        <li><span class="material-icons">check_circle</span> Suivi des demandes en temps réel</li>
+                    </ul>
+                </div>
+
+                <div class="checklist-card">
+                    <h4 style="color: #A0B4BF;"><span class="material-icons" style="color: #A0B4BF; font-size: 52px;">person</span> ONGLET 4 : MON SÉJOUR</h4>
+                    <p><strong>Objectif :</strong> Hub personnel du client</p>
+                    <ul>
+                        <li><span class="material-icons">check_circle</span> Informations chambre & formule</li>
+                        <li><span class="material-icons">check_circle</span> Mes réservations (restaurants, spa)</li>
+                        <li><span class="material-icons">check_circle</span> Détails de ma formule</li>
+                        <li><span class="material-icons">check_circle</span> WiFi & codes d'accès</li>
+                        <li><span class="material-icons">check_circle</span> Galerie photos</li>
+                        <li><span class="material-icons">check_circle</span> Infos check-out</li>
+                        <li><span class="material-icons">check_circle</span> Contactez-nous (urgences)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <img src="Projects/Le-Sultan-App/photos/bottom-nav-bar.png" alt="Navigation Bar" class="nav-bar-image">
+        </div>
+    </section>
+
+    <!-- SLIDE 3: Flux Utilisateur Principal -->
+    <section class="slide">
+        <div class="content-wrapper">
+            <h2>Flux Utilisateur : Journée Type</h2>
+            <p class="subtitle">Comment une famille utilise l'app du matin au soir</p>
+
+            <div class="md3-timeline">
+                <div class="md3-timeline-item">
+                    <div class="md3-timeline-dot">
+                        <span class="material-icons">wb_sunny</span>
+                    </div>
+                    <div class="md3-timeline-card">
+                        <div class="md3-timeline-time">
+                            <span class="material-icons" style="font-size: 14px;">schedule</span>
+                            7h30 - Réveil
+                        </div>
+                        <div class="md3-timeline-title">Ouverture de l'app</div>
+                        <div class="md3-timeline-content">
+                            Sarah ouvre l'app. "Bonjour Sarah !" + météo ensoleillée 26°C
+                        </div>
+                        <div class="md3-timeline-action">
+                            <span class="material-icons">arrow_forward</span>
+                            Affichage : Petit-déjeuner jusqu'à 10h30
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md3-timeline-item">
+                    <div class="md3-timeline-dot">
+                        <span class="material-icons">notifications_active</span>
+                    </div>
+                    <div class="md3-timeline-card">
+                        <div class="md3-timeline-time">
+                            <span class="material-icons" style="font-size: 14px;">schedule</span>
+                            9h00 - Après petit-déjeuner
+                        </div>
+                        <div class="md3-timeline-title">Notification push</div>
+                        <div class="md3-timeline-content">
+                            "Club Enfants commence à 10h - Chasse au trésor avec TATA !"
+                        </div>
+                        <div class="md3-timeline-action">
+                            <span class="material-icons">arrow_forward</span>
+                            Sarah clique pour voir détails + bouton "Directions"
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md3-timeline-item">
+                    <div class="md3-timeline-dot">
+                        <span class="material-icons">beach_access</span>
+                    </div>
+                    <div class="md3-timeline-card">
+                        <div class="md3-timeline-time">
+                            <span class="material-icons" style="font-size: 14px;">schedule</span>
+                            10h15 - À la plage
+                        </div>
+                        <div class="md3-timeline-title">Demande de service</div>
+                        <div class="md3-timeline-content">
+                            Sarah veut des serviettes. Clique "Actions Rapides" → "Serviettes"
+                        </div>
+                        <div class="md3-timeline-action">
+                            <span class="material-icons">arrow_forward</span>
+                            Demande envoyée, notification : "Arrivée dans 10 min"
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md3-timeline-item">
+                    <div class="md3-timeline-dot">
+                        <span class="material-icons">spa</span>
+                    </div>
+                    <div class="md3-timeline-card">
+                        <div class="md3-timeline-time">
+                            <span class="material-icons" style="font-size: 14px;">schedule</span>
+                            11h30 - Pause détente
+                        </div>
+                        <div class="md3-timeline-title">Exploration & Réservation</div>
+                        <div class="md3-timeline-content">
+                            Explore onglet "EXPLORER" → section "Détente"
+                        </div>
+                        <div class="md3-timeline-action">
+                            <span class="material-icons">arrow_forward</span>
+                            Réserve massage au spa pour demain 15h
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md3-timeline-item">
+                    <div class="md3-timeline-dot">
+                        <span class="material-icons">restaurant</span>
+                    </div>
+                    <div class="md3-timeline-card">
+                        <div class="md3-timeline-time">
+                            <span class="material-icons" style="font-size: 14px;">schedule</span>
+                            13h00 - Déjeuner
+                        </div>
+                        <div class="md3-timeline-title">Information contextuelle</div>
+                        <div class="md3-timeline-content">
+                            L'app affiche : "Buffet ouvert jusqu'à 14h30"
+                        </div>
+                        <div class="md3-timeline-action">
+                            <span class="material-icons">arrow_forward</span>
+                            + "Ce soir : Soirée spéciale Sakura - Réservez maintenant"
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md3-timeline-item">
+                    <div class="md3-timeline-dot">
+                        <span class="material-icons">local_taxi</span>
+                    </div>
+                    <div class="md3-timeline-card">
+                        <div class="md3-timeline-time">
+                            <span class="material-icons" style="font-size: 14px;">schedule</span>
+                            16h00 - Excursion en ville
+                        </div>
+                        <div class="md3-timeline-title">Demande de transport</div>
+                        <div class="md3-timeline-content">
+                            Sarah cherche "taxi médina" dans onglet DEMANDER
+                        </div>
+                        <div class="md3-timeline-action">
+                            <span class="material-icons">arrow_forward</span>
+                            Affichage prix (4 TND) + bouton "Appeler taxi maintenant"
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md3-timeline-item">
+                    <div class="md3-timeline-dot">
+                        <span class="material-icons">dinner_dining</span>
+                    </div>
+                    <div class="md3-timeline-card">
+                        <div class="md3-timeline-time">
+                            <span class="material-icons" style="font-size: 14px;">schedule</span>
+                            19h00 - Dîner
+                        </div>
+                        <div class="md3-timeline-title">Rappel de réservation</div>
+                        <div class="md3-timeline-content">
+                            Rappel notification : "Votre réservation Sakura à 19h30"
+                        </div>
+                        <div class="md3-timeline-action">
+                            <span class="material-icons">arrow_forward</span>
+                            + Directions vers le restaurant
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 4: Écran AUJOURD'HUI - Matin -->
+    <section class="slide">
+        <div class="content-wrapper">
+            <h2>Écran AUJOURD'HUI - Variations Temporelles</h2>
+            <p class="subtitle">Le contenu change selon l'heure de la journée</p>
+
+            <div class="phone-container">
+                <!-- Matin -->
+                <div class="phone-mock">
+                    <div class="phone-screen">
+                        <div class="phone-header" style="background: #A0B4BF;">
+                            <img src="Projects/Le-Sultan-App/photos/logo.png" alt="Le Sultan" style="width: 100px; height: auto; margin-bottom: 15px;">
+                            <h3 style="font-family: 'Playfair Display', serif;">Bonjour <span style="color: #A52422; font-family: 'Playfair Display', serif;">Sarah</span> ! <span class="material-icons" style="font-size: 0.9em; vertical-align: middle;">wb_sunny</span></h3>
+                            <p style="font-family: 'Open Sans', sans-serif;">Jour 3 sur 7 • Demi-pension • 26°C Ensoleillé</p>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Open Sans', sans-serif; text-transform: uppercase; font-size: 13px; letter-spacing: 2px; font-weight: 600;">En Ce Moment - 8h45</h4>
+                            <div class="schedule-item">
+                                <div class="schedule-icon">
+                                    <span class="material-icons">restaurant</span>
+                                </div>
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Petit-déjeuner jusqu'à 10h30</h6>
+                                    <p style="font-family: 'Open Sans', sans-serif;">Buffet principal • Toutes formules</p>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-icon">
+                                    <span class="material-icons">pool</span>
+                                </div>
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Aquagym à 9h30</h6>
+                                    <p style="font-family: 'Open Sans', sans-serif;">Piscine principale • Inscription libre</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Open Sans', sans-serif; text-transform: uppercase; font-size: 13px; letter-spacing: 2px; font-weight: 600;">Bientôt</h4>
+                            <div style="background: #F8F9FA; padding: 12px; border-radius: 8px; border-left: 4px solid #A52422;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span class="material-icons" style="color: #A52422;">celebration</span>
+                                    <div>
+                                        <h6 style="margin-bottom: 4px; font-size: 14px; font-family: 'Playfair Display', serif;">Club Enfants à 10h00</h6>
+                                        <p style="font-size: 12px; color: #898989; font-family: 'Open Sans', sans-serif;">Chasse au trésor avec TATA • 4-12 ans</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Open Sans', sans-serif; text-transform: uppercase; font-size: 13px; letter-spacing: 2px; font-weight: 600;">Actions Rapides</h4>
+                            <div class="quick-action-grid">
+                                <div class="quick-action">
+                                    <span class="material-icons">dry_cleaning</span>
+                                    Serviettes
+                                </div>
+                                <div class="quick-action">
+                                    <span class="material-icons">local_taxi</span>
+                                    Taxi
+                                </div>
+                                <div class="quick-action">
+                                    <span class="material-icons">restaurant</span>
+                                    Réserver
+                                </div>
+                                <div class="quick-action">
+                                    <span class="material-icons">help</span>
+                                    Aide
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Open Sans', sans-serif; text-transform: uppercase; font-size: 13px; letter-spacing: 2px; font-weight: 600;">Pour Vous Aujourd'hui</h4>
+                            <div style="font-size: 13px; line-height: 1.8; color: #080F0F;">
+                                <span class="material-icons" style="font-size: 16px; vertical-align: middle; color: #A52422;">beach_access</span> Plage peu fréquentée ce matin<br>
+                                <span class="material-icons" style="font-size: 16px; vertical-align: middle; color: #A52422;">restaurant</span> Menu spécial fruits de mer au déjeuner<br>
+                                <span class="material-icons" style="font-size: 16px; vertical-align: middle; color: #A52422;">theater_comedy</span> Animation soirée tunisienne à 21h
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-bar">
+                        <div class="tab-item active">
+                            <span class="material-icons">today</span>
+                            Aujourd'hui
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">explore</span>
+                            Explorer
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">support_agent</span>
+                            Demander
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">person</span>
+                            Mon Séjour
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Après-midi -->
+                <div class="phone-mock">
+                    <div class="phone-screen">
+                        <div class="phone-header" style="background: #A0B4BF;">
+                            <img src="Projects/Le-Sultan-App/photos/logo.png" alt="Le Sultan" style="width: 100px; height: auto; margin-bottom: 15px;">
+                            <h3 style="font-family: 'Playfair Display', serif;">Bon Après-Midi <span style="color: #A52422; font-family: 'Playfair Display', serif;">Sarah</span> ! <span class="material-icons" style="font-size: 0.9em; vertical-align: middle;">wb_cloudy</span></h3>
+                            <p style="font-family: 'Open Sans', sans-serif;">Jour 3 sur 7 • Demi-pension • 28°C Ensoleillé</p>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Open Sans', sans-serif; text-transform: uppercase; font-size: 13px; letter-spacing: 2px; font-weight: 600;">En Ce Moment - 15h20</h4>
+                            <div class="schedule-item">
+                                <div class="schedule-icon">
+                                    <span class="material-icons">beach_access</span>
+                                </div>
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Service plage actif</h6>
+                                    <p style="font-family: 'Open Sans', sans-serif;">Parasols & transats disponibles</p>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-icon">
+                                    <span class="material-icons">sports_tennis</span>
+                                </div>
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Cours de tennis à 16h</h6>
+                                    <p style="font-family: 'Open Sans', sans-serif;">Tous niveaux • Inscription à l'accueil</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Open Sans', sans-serif; text-transform: uppercase; font-size: 13px; letter-spacing: 2px; font-weight: 600;">Bientôt</h4>
+                            <div style="background: #F8F9FA; padding: 12px; border-radius: 8px; border-left: 4px solid #A0B4BF;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span class="material-icons" style="color: #A0B4BF;">child_care</span>
+                                    <div>
+                                        <h6 style="margin-bottom: 4px; font-size: 14px; font-family: 'Playfair Display', serif;">Balades poney à 16h</h6>
+                                        <p style="font-size: 12px; color: #898989; font-family: 'Open Sans', sans-serif;">Aux écuries • Enfants 4-12 ans</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Open Sans', sans-serif; text-transform: uppercase; font-size: 13px; letter-spacing: 2px; font-weight: 600;">Ce Soir</h4>
+                            <div class="schedule-item">
+                                <div class="schedule-icon">
+                                    <span class="material-icons">ramen_dining</span>
+                                </div>
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Restaurant Sakura - Spécial Asiatique</h6>
+                                    <p style="font-family: 'Open Sans', sans-serif;">Réservation recommandée</p>
+                                </div>
+                            </div>
+                            <button style="width: 100%; padding: 12px; background: #A52422; color: white; border: none; border-radius: 8px; font-size: 14px; margin-top: 8px;">
+                                Réserver une table
+                            </button>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Open Sans', sans-serif; text-transform: uppercase; font-size: 13px; letter-spacing: 2px; font-weight: 600;"><span class="material-icons" style="font-size: 1em; vertical-align: middle; color: #A52422;">lightbulb</span> Suggestion</h4>
+                            <div style="font-size: 13px; color: #080F0F; line-height: 1.6;">
+                                La médina de Hammamet est à 10 min en taxi (4 TND). Parfait pour une visite avant le dîner !
+                            </div>
+                            <button style="width: 100%; padding: 10px; background: white; border: 1px solid #A0B4BF; color: #A52422; border-radius: 8px; font-size: 13px; margin-top: 10px;">
+                                Appeler un taxi
+                            </button>
+                        </div>
+                    </div>
+                    <div class="tab-bar">
+                        <div class="tab-item active">
+                            <span class="material-icons">today</span>
+                            Aujourd'hui
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">explore</span>
+                            Explorer
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">support_agent</span>
+                            Demander
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">person</span>
+                            Mon Séjour
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soirée -->
+                <div class="phone-mock">
+                    <div class="phone-screen">
+                        <div class="phone-header" style="background: #A0B4BF;">
+                            <img src="Projects/Le-Sultan-App/photos/logo.png" alt="Le Sultan" style="width: 100px; height: auto; margin-bottom: 15px;">
+                            <h3 style="font-family: 'Playfair Display', serif;">Bonne Soirée <span style="color: #A52422; font-family: 'Playfair Display', serif;">Sarah</span> ! <span class="material-icons" style="font-size: 0.9em; vertical-align: middle;">nightlight</span></h3>
+                            <p style="font-family: 'Open Sans', sans-serif;">Jour 3 sur 7 • Demi-pension • 22°C Clair</p>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Open Sans', sans-serif; text-transform: uppercase; font-size: 13px; letter-spacing: 2px; font-weight: 600;">En Ce Moment - 20h15</h4>
+                            <div class="schedule-item">
+                                <div class="schedule-icon">
+                                    <span class="material-icons">restaurant</span>
+                                </div>
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Dîner jusqu'à 22h</h6>
+                                    <p style="font-family: 'Open Sans', sans-serif;">Buffet principal + Sakura & Le Pirate</p>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-icon">
+                                    <span class="material-icons">local_bar</span>
+                                </div>
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Bar piscine ouvert</h6>
+                                    <p style="font-family: 'Open Sans', sans-serif;">Cocktails & boissons jusqu'à 23h</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Open Sans', sans-serif; text-transform: uppercase; font-size: 13px; letter-spacing: 2px; font-weight: 600;">Animations ce soir</h4>
+                            <div style="background: #F8F9FA; padding: 12px; border-radius: 8px; border-left: 4px solid #A52422;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span class="material-icons" style="color: #A52422;">theater_comedy</span>
+                                    <div>
+                                        <h6 style="margin-bottom: 4px; font-size: 14px; font-family: 'Playfair Display', serif;">Soirée Tunisienne à 21h</h6>
+                                        <p style="font-size: 12px; color: #898989; font-family: 'Open Sans', sans-serif;">Théâtre extérieur • Musique & danse traditionnelle</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Open Sans', sans-serif; text-transform: uppercase; font-size: 13px; letter-spacing: 2px; font-weight: 600;">Rappel</h4>
+                            <div style="background: #F8F9FA; padding: 12px; border-radius: 8px; display: flex; align-items: center; gap: 10px;">
+                                <span class="material-icons" style="color: #A0B4BF;">notifications_active</span>
+                                <div style="font-size: 13px; color: #080F0F;">
+                                    <strong>Demain 15h :</strong> Rendez-vous spa (massage 60 min)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Open Sans', sans-serif; text-transform: uppercase; font-size: 13px; letter-spacing: 2px; font-weight: 600;">Demain</h4>
+                            <div style="font-size: 13px; line-height: 1.8; color: #080F0F;">
+                                <span class="material-icons" style="font-size: 16px; vertical-align: middle; color: #A52422;">wb_sunny</span> Météo : Ensoleillé, 29°C<br>
+                                <span class="material-icons" style="font-size: 16px; vertical-align: middle; color: #A52422;">child_care</span> Club Enfants : Atelier peinture à 10h<br>
+                                <span class="material-icons" style="font-size: 16px; vertical-align: middle; color: #A52422;">golf_course</span> Navette golf gratuite à 9h
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-bar">
+                        <div class="tab-item active">
+                            <span class="material-icons">today</span>
+                            Aujourd'hui
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">explore</span>
+                            Explorer
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">support_agent</span>
+                            Demander
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">person</span>
+                            Mon Séjour
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 5: Onglet EXPLORER Détaillé -->
+    <section class="slide">
+        <div class="content-wrapper">
+            <h2>Onglet EXPLORER - Organisation Émotionnelle</h2>
+            <p class="subtitle">Catégorisé par motivation plutôt que par type</p>
+
+            <div class="phone-container">
+                <!-- Vue principale EXPLORER -->
+                <div class="phone-mock">
+                    <div class="phone-screen">
+                        <div class="phone-header" style="background: #A0B4BF;">
+                            <img src="Projects/Le-Sultan-App/photos/logo.png" alt="Le Sultan" style="width: 100px; height: auto; margin-bottom: 15px;">
+                            <h3 style="font-family: 'Playfair Display', serif;">Explorer Le Sultan</h3>
+                            <p style="font-family: 'Open Sans', sans-serif;">Découvrez toutes nos offres</p>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="color: #080F0F; font-size: 18px; margin-bottom: 15px; font-family: 'Playfair Display', serif;">Que voulez-vous faire ?</h4>
+                        </div>
+
+                        <div class="card" style="background: #A0B4BF; color: white;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <span class="material-icons" style="font-size: 40px;">child_care</span>
+                                <div>
+                                    <h4 style="color: white; margin: 0; font-family: 'Playfair Display', serif;">Pour les Enfants</h4>
+                                    <p style="font-size: 12px; opacity: 0.9; margin-top: 4px; font-family: 'Open Sans', sans-serif;">Club, TATA, jeux & activités</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card" style="background: #A0B4BF; color: white;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <span class="material-icons" style="font-size: 40px;">restaurant</span>
+                                <div>
+                                    <h4 style="color: white; margin: 0; font-family: 'Playfair Display', serif;">Saveurs de Tunisie</h4>
+                                    <p style="font-size: 12px; opacity: 0.9; margin-top: 4px; font-family: 'Open Sans', sans-serif;">3 restaurants & spécialités</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card" style="background: #A52422; color: white;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <span class="material-icons" style="font-size: 40px;">spa</span>
+                                <div>
+                                    <h4 style="color: white; margin: 0; font-family: 'Playfair Display', serif;">Détente & Ressourcement</h4>
+                                    <p style="font-size: 12px; opacity: 0.9; margin-top: 4px; font-family: 'Open Sans', sans-serif;">Spa, plage, yoga & relaxation</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card" style="background: #898989; color: white;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <span class="material-icons" style="font-size: 40px;">explore</span>
+                                <div>
+                                    <h4 style="color: white; margin: 0; font-family: 'Playfair Display', serif;">Aventure Vous Attend</h4>
+                                    <p style="font-size: 12px; opacity: 0.9; margin-top: 4px; font-family: 'Open Sans', sans-serif;">Médina, marchés & excursions</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card" style="background: #080F0F; color: white;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <span class="material-icons" style="font-size: 40px;">sports_tennis</span>
+                                <div>
+                                    <h4 style="color: white; margin: 0; font-family: 'Playfair Display', serif;">Sport & Loisirs</h4>
+                                    <p style="font-size: 12px; opacity: 0.9; margin-top: 4px; font-family: 'Open Sans', sans-serif;">Tennis, golf, piscine & fitness</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-bar">
+                        <div class="tab-item">
+                            <span class="material-icons">today</span>
+                            Aujourd'hui
+                        </div>
+                        <div class="tab-item active">
+                            <span class="material-icons">explore</span>
+                            Explorer
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">support_agent</span>
+                            Demander
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">person</span>
+                            Mon Séjour
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Détail "Pour les Enfants" -->
+                <div class="phone-mock">
+                    <div class="phone-screen">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding: 0 0 15px 0; border-bottom: 2px solid #e0e0e0;">
+                            <span class="material-icons" style="color: #A52422; cursor: pointer;">arrow_back</span>
+                            <h3 style="font-size: 20px; color: #080F0F; font-family: 'Playfair Display', serif;">Pour les Enfants</h3>
+                        </div>
+
+                        <div class="card" style="background: #A0B4BF; color: white;">
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+                                <span class="material-icons" style="font-size: 36px;">celebration</span>
+                                <h4 style="color: white; margin: 0; font-family: 'Playfair Display', serif;">Club Enfants avec TATA</h4>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px;">
+                                <p style="font-size: 14px; margin-bottom: 10px; font-family: 'Open Sans', sans-serif;"><strong>Horaires :</strong> 10h - 17h tous les jours</p>
+                                <p style="font-size: 14px; margin-bottom: 10px; font-family: 'Open Sans', sans-serif;"><strong>Âges :</strong> 4-12 ans</p>
+                                <p style="font-size: 14px; font-family: 'Open Sans', sans-serif;"><strong>Animatrice :</strong> TATA (la préférée des enfants !)</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Playfair Display', serif;">Programme de la Semaine</h4>
+                            <div class="schedule-item">
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Lundi : Chasse au trésor</h6>
+                                    <p style="font-family: 'Open Sans', sans-serif;">10h-12h • Terrain de jeux</p>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Mardi : Atelier peinture</h6>
+                                    <p style="font-family: 'Open Sans', sans-serif;">10h-12h • Salle d'activités</p>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Mercredi : Jeux de plage</h6>
+                                    <p style="font-family: 'Open Sans', sans-serif;">11h-13h • Plage privée</p>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Jeudi : Mini olympiades</h6>
+                                    <p style="font-family: 'Open Sans', sans-serif;">10h-12h • Terrain de sport</p>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Vendredi : Spectacle enfants</h6>
+                                    <p style="font-family: 'Open Sans', sans-serif;">15h-17h • Préparation & répétitions</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Playfair Display', serif;">Autres Activités</h4>
+                            <div class="schedule-item">
+                                <div class="schedule-icon">
+                                    <span class="material-icons">pets</span>
+                                </div>
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Balades à Poney</h6>
+                                    <p style="font-family: 'Open Sans', sans-serif;">16h quotidien • Écuries (5 min à pied)</p>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-icon">
+                                    <span class="material-icons">park</span>
+                                </div>
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Aire de Jeux</h6>
+                                    <p style="font-family: 'Open Sans', sans-serif;">Accès libre • Toboggan, balançoires</p>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-icon">
+                                    <span class="material-icons">pool</span>
+                                </div>
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Piscine Enfants</h6>
+                                    <p style="font-family: 'Open Sans', sans-serif;">Pataugeoire 30cm • Surveillée 9h-19h</p>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-icon">
+                                    <span class="material-icons">golf_course</span>
+                                </div>
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Mini Golf</h6>
+                                    <p style="font-family: 'Open Sans', sans-serif;">Parcours 9 trous • Clubs fournis</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Playfair Display', serif;"><span class="material-icons" style="font-size: 1em; vertical-align: middle; color: #A52422;">icecream</span> Gourmandises</h4>
+                            <p style="font-size: 13px; color: #080F0F; line-height: 1.8; font-family: 'Open Sans', sans-serif;">
+                                • Espace enfants au buffet<br>
+                                • Glaces à la piscine (15h-17h)<br>
+                                • Crêpes & gaufres sur demande<br>
+                                • Visite du labo pâtisserie (sur réservation)
+                            </p>
+                        </div>
+                    </div>
+                    <div class="tab-bar">
+                        <div class="tab-item">
+                            <span class="material-icons">today</span>
+                            Aujourd'hui
+                        </div>
+                        <div class="tab-item active">
+                            <span class="material-icons">explore</span>
+                            Explorer
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">support_agent</span>
+                            Demander
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">person</span>
+                            Mon Séjour
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Détail "Saveurs de Tunisie" -->
+                <div class="phone-mock">
+                    <div class="phone-screen">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding: 0 0 15px 0; border-bottom: 2px solid #e0e0e0;">
+                            <span class="material-icons" style="color: #A52422; cursor: pointer;">arrow_back</span>
+                            <h3 style="font-size: 20px; color: #080F0F; font-family: 'Playfair Display', serif;">Saveurs de Tunisie</h3>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="color: #A52422; font-family: 'Playfair Display', serif;">Nos 3 Restaurants</h4>
+                        </div>
+
+                        <div class="card" style="background: linear-gradient(135deg, #080F0F, #A52422); color: white;">
+                            <h4 style="color: white; margin-bottom: 15px; font-family: 'Playfair Display', serif;"><span class="material-icons" style="font-size: 1em; vertical-align: middle;">restaurant</span> Restaurant Buffet Principal</h4>
+                            <p style="font-size: 13px; line-height: 1.8; margin-bottom: 15px; font-family: 'Open Sans', sans-serif;">
+                                Notre restaurant principal propose une cuisine internationale variée avec des spécialités tunisiennes authentiques.
+                            </p>
+                            <div style="background: rgba(255,255,255,0.2); padding: 12px; border-radius: 8px; margin-bottom: 10px; font-family: 'Open Sans', sans-serif;">
+                                <strong>Petit-déjeuner :</strong> 7h - 10h30<br>
+                                <strong>Déjeuner :</strong> 12h30 - 14h30<br>
+                                <strong>Dîner :</strong> 19h - 22h
+                            </div>
+                            <p style="font-size: 12px; opacity: 0.9; font-family: 'Open Sans', sans-serif;">Toutes formules • Terrasse avec vue mer</p>
+                        </div>
+
+                        <div class="card" style="background: linear-gradient(135deg, #A0B4BF, #A52422); color: white;">
+                            <h4 style="color: white; margin-bottom: 15px; font-family: 'Playfair Display', serif;"><span class="material-icons" style="font-size: 1em; vertical-align: middle;">ramen_dining</span> Sakura - Restaurant Asiatique</h4>
+                            <p style="font-size: 13px; line-height: 1.8; margin-bottom: 15px; font-family: 'Open Sans', sans-serif;">
+                                Cuisine fusion asiatique raffinée. Sushi, wok et spécialités japonaises préparés devant vous.
+                            </p>
+                            <div style="background: rgba(255,255,255,0.2); padding: 12px; border-radius: 8px; margin-bottom: 10px; font-family: 'Open Sans', sans-serif;">
+                                <strong>Dîner :</strong> 19h - 22h<br>
+                                <strong>Service :</strong> À la carte
+                            </div>
+                            <p style="font-size: 12px; opacity: 0.9; margin-bottom: 10px; font-family: 'Open Sans', sans-serif;">Réservation recommandée</p>
+                            <button style="width: 100%; padding: 10px; background: white; color: #A52422; border: none; border-radius: 8px; font-weight: 600; font-family: 'Open Sans', sans-serif;">
+                                Réserver maintenant
+                            </button>
+                        </div>
+
+                        <div class="card" style="background: linear-gradient(135deg, #A0B4BF, #A0B4BF); color: white;">
+                            <h4 style="color: white; margin-bottom: 15px; font-family: 'Playfair Display', serif;"><span class="material-icons" style="font-size: 1em; vertical-align: middle;">set_meal</span> Le Pirate - Fruits de Mer</h4>
+                            <p style="font-size: 13px; line-height: 1.8; margin-bottom: 15px; font-family: 'Open Sans', sans-serif;">
+                                Spécialités méditerranéennes et fruits de mer frais. Ambiance maritime authentique.
+                            </p>
+                            <div style="background: rgba(255,255,255,0.2); padding: 12px; border-radius: 8px; margin-bottom: 10px; font-family: 'Open Sans', sans-serif;">
+                                <strong>Dîner :</strong> 19h - 22h<br>
+                                <strong>Service :</strong> À la carte
+                            </div>
+                            <p style="font-size: 12px; opacity: 0.9; margin-bottom: 10px; font-family: 'Open Sans', sans-serif;">Réservation recommandée</p>
+                            <button style="width: 100%; padding: 10px; background: white; color: #A0B4BF; border: none; border-radius: 8px; font-weight: 600; font-family: 'Open Sans', sans-serif;">
+                                Réserver maintenant
+                            </button>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Playfair Display', serif;"><span class="material-icons" style="font-size: 1em; vertical-align: middle; color: #A52422;">local_bar</span> Bars & Snacks</h4>
+                            <div style="font-size: 13px; line-height: 1.8; color: #080F0F; font-family: 'Open Sans', sans-serif;">
+                                <strong>Bar Piscine :</strong> 10h - 23h • Cocktails & snacks<br>
+                                <strong>Beach Bar :</strong> 10h - 18h • Boissons fraîches<br>
+                                <strong>Lobby Bar :</strong> 17h - 00h • Ambiance lounge
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-bar">
+                        <div class="tab-item">
+                            <span class="material-icons">today</span>
+                            Aujourd'hui
+                        </div>
+                        <div class="tab-item active">
+                            <span class="material-icons">explore</span>
+                            Explorer
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">support_agent</span>
+                            Demander
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">person</span>
+                            Mon Séjour
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 6: Onglet DEMANDER -->
+    <section class="slide">
+        <div class="content-wrapper">
+            <h2>Onglet DEMANDER - Centre de Services</h2>
+            <p class="subtitle">Interface de demande unifiée avec suivi en temps réel</p>
+
+            <div class="phone-container">
+                <!-- Vue principale DEMANDER -->
+                <div class="phone-mock">
+                    <div class="phone-screen">
+                        <div class="phone-header" style="background: #A0B4BF;">
+                            <img src="Projects/Le-Sultan-App/photos/logo.png" alt="Le Sultan" style="width: 100px; height: auto; margin-bottom: 15px;">
+                            <h3 style="font-family: 'Playfair Display', serif;">Comment Vous Aider ?</h3>
+                            <p style="font-family: 'Open Sans', sans-serif;">Services & assistance 24h/24</p>
+                        </div>
+
+                        <div style="padding: 0 0 15px 0;">
+                            <div style="background: white; border-radius: 25px; padding: 12px 16px; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                                <span class="material-icons" style="color: #898989;">search</span>
+                                <input type="text" placeholder="Rechercher un service..." style="border: none; flex: 1; font-size: 14px; outline: none; background: transparent;">
+                                <span class="material-icons" style="color: #A52422;">mic</span>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Playfair Display', serif;"><span class="material-icons" style="font-size: 1em; vertical-align: middle; color: #A52422;">local_fire_department</span> Populaire En Ce Moment</h4>
+                            <div class="schedule-item" style="cursor: pointer;">
+                                <div class="schedule-icon">
+                                    <span class="material-icons">dry_cleaning</span>
+                                </div>
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Serviettes de plage</h6>
+                                    <p style="font-family: 'Open Sans', sans-serif;">Livraison en 10 min</p>
+                                </div>
+                                <span class="material-icons" style="color: #A52422;">chevron_right</span>
+                            </div>
+                            <div class="schedule-item" style="cursor: pointer;">
+                                <div class="schedule-icon">
+                                    <span class="material-icons">local_taxi</span>
+                                </div>
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Taxi vers Médina</h6>
+                                    <p style="font-family: 'Open Sans', sans-serif;">~4 TND • 10 min trajet</p>
+                                </div>
+                                <span class="material-icons" style="color: #A52422;">chevron_right</span>
+                            </div>
+                            <div class="schedule-item" style="cursor: pointer;">
+                                <div class="schedule-icon">
+                                    <span class="material-icons">wifi</span>
+                                </div>
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Code WiFi</h6>
+                                    <p style="font-family: 'Open Sans', sans-serif;">Afficher les identifiants</p>
+                                </div>
+                                <span class="material-icons" style="color: #A52422;">chevron_right</span>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Playfair Display', serif;">Tous les Services</h4>
+                            <div style="display: grid; gap: 10px;">
+                                <div style="padding: 15px; background: #f8f9fa; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <span class="material-icons" style="color: #A52422;">cleaning_services</span>
+                                        <strong style="font-family: 'Open Sans', sans-serif;">Ménage</strong>
+                                    </div>
+                                    <span class="material-icons" style="color: #999;">chevron_right</span>
+                                </div>
+                                <div style="padding: 15px; background: #f8f9fa; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <span class="material-icons" style="color: #A52422;">directions_car</span>
+                                        <strong style="font-family: 'Open Sans', sans-serif;">Transport</strong>
+                                    </div>
+                                    <span class="material-icons" style="color: #999;">chevron_right</span>
+                                </div>
+                                <div style="padding: 15px; background: #f8f9fa; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <span class="material-icons" style="color: #A52422;">restaurant</span>
+                                        <strong style="font-family: 'Open Sans', sans-serif;">Réservations Restaurant</strong>
+                                    </div>
+                                    <span class="material-icons" style="color: #999;">chevron_right</span>
+                                </div>
+                                <div style="padding: 15px; background: #f8f9fa; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <span class="material-icons" style="color: #A52422;">spa</span>
+                                        <strong style="font-family: 'Open Sans', sans-serif;">Rendez-vous Spa</strong>
+                                    </div>
+                                    <span class="material-icons" style="color: #999;">chevron_right</span>
+                                </div>
+                                <div style="padding: 15px; background: #f8f9fa; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <span class="material-icons" style="color: #A52422;">build</span>
+                                        <strong style="font-family: 'Open Sans', sans-serif;">Support Technique</strong>
+                                    </div>
+                                    <span class="material-icons" style="color: #999;">chevron_right</span>
+                                </div>
+                                <div style="padding: 15px; background: #f8f9fa; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <span class="material-icons" style="color: #A52422;">help_outline</span>
+                                        <strong style="font-family: 'Open Sans', sans-serif;">Concierge</strong>
+                                    </div>
+                                    <span class="material-icons" style="color: #999;">chevron_right</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card" style="background: #e3f2fd;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <span class="material-icons" style="color: #A0B4BF; font-size: 32px;">phone</span>
+                                <div>
+                                    <h4 style="margin: 0; color: #080F0F; font-family: 'Playfair Display', serif;">Urgence ?</h4>
+                                    <p style="font-size: 13px; color: #898989; margin: 5px 0 0 0; font-family: 'Open Sans', sans-serif;">Appelez la réception : *0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-bar">
+                        <div class="tab-item">
+                            <span class="material-icons">today</span>
+                            Aujourd'hui
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">explore</span>
+                            Explorer
+                        </div>
+                        <div class="tab-item active">
+                            <span class="material-icons">support_agent</span>
+                            Demander
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">person</span>
+                            Mon Séjour
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suivi de demande en cours -->
+                <div class="phone-mock">
+                    <div class="phone-screen">
+                        <div class="phone-header" style="background: #A0B4BF;">
+                            <img src="Projects/Le-Sultan-App/photos/logo.png" alt="Le Sultan" style="width: 100px; height: auto; margin-bottom: 15px;">
+                            <h3 style="font-family: 'Playfair Display', serif;">Mes Demandes</h3>
+                            <p style="font-family: 'Open Sans', sans-serif;">Suivi en temps réel</p>
+                        </div>
+
+                        <div class="card" style="border-left: 4px solid #4caf50;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                                <h4 style="margin: 0; color: #4caf50; font-family: 'Playfair Display', serif;">En cours</h4>
+                                <span class="status-bar" style="background: #4caf50; font-size: 11px;">Actif</span>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-icon" style="background: #4caf50;">
+                                    <span class="material-icons">dry_cleaning</span>
+                                </div>
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Serviettes de plage</h6>
+                                    <p>Demandé il y a 3 min</p>
+                                </div>
+                            </div>
+                            <div style="margin-top: 15px; padding: 15px; background: #f1f8f4; border-radius: 8px;">
+                                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                    <div style="width: 30px; height: 30px; background: #4caf50; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                        <span class="material-icons" style="color: white; font-size: 16px;">check</span>
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <div style="font-size: 13px; font-weight: 600; color: #080F0F;">Demande reçue</div>
+                                        <div style="font-size: 11px; color: #898989;">14:23</div>
+                                    </div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                    <div style="width: 30px; height: 30px; background: #4caf50; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                        <span class="material-icons" style="color: white; font-size: 16px;">person</span>
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <div style="font-size: 13px; font-weight: 600; color: #080F0F;">Personnel assigné</div>
+                                        <div style="font-size: 11px; color: #898989;">14:24</div>
+                                    </div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <div style="width: 30px; height: 30px; background: #A0B4BF; border-radius: 50%; display: flex; align-items: center; justify-content: center; animation: pulse 2s infinite;">
+                                        <span class="material-icons" style="color: white; font-size: 16px;">local_shipping</span>
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <div style="font-size: 13px; font-weight: 600; color: #A52422;">En livraison</div>
+                                        <div style="font-size: 11px; color: #898989;">Arrivée estimée : 5 min</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                                <h4 style="margin: 0; color: #898989; font-family: 'Playfair Display', serif;">Terminées</h4>
+                            </div>
+                            <div class="schedule-item" style="opacity: 0.7;">
+                                <div class="schedule-icon" style="background: #999;">
+                                    <span class="material-icons">ac_unit</span>
+                                </div>
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Ajustement climatisation</h6>
+                                    <p>Complété • Hier à 16:45</p>
+                                </div>
+                                <span class="material-icons" style="color: #4caf50;">check_circle</span>
+                            </div>
+                            <div class="schedule-item" style="opacity: 0.7;">
+                                <div class="schedule-icon" style="background: #999;">
+                                    <span class="material-icons">local_taxi</span>
+                                </div>
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Taxi vers Médina</h6>
+                                    <p>Complété • Aujourd'hui à 10:30</p>
+                                </div>
+                                <span class="material-icons" style="color: #4caf50;">check_circle</span>
+                            </div>
+                        </div>
+
+                        <button style="width: 100%; padding: 15px; background: #A0B4BF; color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: 600; margin-top: 10px;">
+                            + Nouvelle demande
+                        </button>
+                    </div>
+                    <div class="tab-bar">
+                        <div class="tab-item">
+                            <span class="material-icons">today</span>
+                            Aujourd'hui
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">explore</span>
+                            Explorer
+                        </div>
+                        <div class="tab-item active">
+                            <span class="material-icons">support_agent</span>
+                            Demander
+                            <div class="notification-badge" style="position: absolute; top: 5px; right: 15px;">1</div>
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">person</span>
+                            Mon Séjour
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulaire de demande spécifique -->
+                <div class="phone-mock">
+                    <div class="phone-screen">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding: 0 0 15px 0; border-bottom: 2px solid #e0e0e0;">
+                            <span class="material-icons" style="color: #A52422; cursor: pointer;">arrow_back</span>
+                            <h3 style="font-size: 20px; color: #080F0F; font-family: 'Playfair Display', serif;">Demande de Transport</h3>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Playfair Display', serif;">Type de transport</h4>
+                            <div style="display: grid; gap: 10px; margin-top: 10px;">
+                                <div style="padding: 15px; background: #A0B4BF; color: white; border-radius: 10px; cursor: pointer;">
+                                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <span class="material-icons">local_taxi</span>
+                                            <strong style="font-family: 'Open Sans', sans-serif;">Taxi</strong>
+                                        </div>
+                                        <span class="material-icons">check_circle</span>
+                                    </div>
+                                </div>
+                                <div style="padding: 15px; background: #f8f9fa; border-radius: 10px; cursor: pointer;">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <span class="material-icons" style="color: #A52422;">directions_bus</span>
+                                        <strong style="font-family: 'Open Sans', sans-serif;">Navette Golf</strong>
+                                    </div>
+                                </div>
+                                <div style="padding: 15px; background: #f8f9fa; border-radius: 10px; cursor: pointer;">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <span class="material-icons" style="color: #A52422;">directions_car</span>
+                                        <strong style="font-family: 'Open Sans', sans-serif;">Location Voiture</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Playfair Display', serif;">Destination</h4>
+                            <div style="display: grid; gap: 8px; margin-top: 10px;">
+                                <div style="padding: 12px; background: #f0f4ff; border: 2px solid #A0B4BF; border-radius: 8px;">
+                                    <strong style="color: #A52422; font-family: 'Open Sans', sans-serif;">Médina de Hammamet</strong>
+                                    <p style="font-size: 12px; color: #898989; margin-top: 4px; font-family: 'Open Sans', sans-serif;">~4 TND • 10 min</p>
+                                </div>
+                                <div style="padding: 12px; background: #f8f9fa; border-radius: 8px; cursor: pointer;">
+                                    <strong style="font-family: 'Open Sans', sans-serif;">Yasmine Hammamet</strong>
+                                    <p style="font-size: 12px; color: #898989; margin-top: 4px; font-family: 'Open Sans', sans-serif;">~6 TND • 15 min</p>
+                                </div>
+                                <div style="padding: 12px; background: #f8f9fa; border-radius: 8px; cursor: pointer;">
+                                    <strong style="font-family: 'Open Sans', sans-serif;">Nabeul (Marché)</strong>
+                                    <p style="font-size: 12px; color: #898989; margin-top: 4px; font-family: 'Open Sans', sans-serif;">~8 TND • 20 min</p>
+                                </div>
+                                <div style="padding: 12px; background: #f8f9fa; border-radius: 8px; cursor: pointer;">
+                                    <strong style="font-family: 'Open Sans', sans-serif;">Autre destination...</strong>
+                                    <p style="font-size: 12px; color: #898989; margin-top: 4px; font-family: 'Open Sans', sans-serif;">Précisez ci-dessous</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Playfair Display', serif;">Quand ?</h4>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+                                <div style="padding: 12px; background: #A0B4BF; color: white; border-radius: 8px; text-align: center; cursor: pointer;">
+                                    <strong style="font-family: 'Open Sans', sans-serif;">Maintenant</strong>
+                                </div>
+                                <div style="padding: 12px; background: #f8f9fa; border-radius: 8px; text-align: center; cursor: pointer;">
+                                    <strong style="font-family: 'Open Sans', sans-serif;">Plus tard</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Playfair Display', serif;">Nombre de passagers</h4>
+                            <div style="display: flex; align-items: center; justify-content: center; gap: 30px; margin-top: 15px;">
+                                <button style="width: 50px; height: 50px; background: #f8f9fa; border: 2px solid #A0B4BF; border-radius: 50%; font-size: 24px; color: #A52422; cursor: pointer;">-</button>
+                                <div style="font-size: 32px; font-weight: 600; color: #A52422;">2</div>
+                                <button style="width: 50px; height: 50px; background: #A0B4BF; border: none; border-radius: 50%; font-size: 24px; color: white; cursor: pointer;">+</button>
+                            </div>
+                        </div>
+
+                        <button style="width: 100%; padding: 16px; background: #A0B4BF; color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; margin-top: 20px; font-family: 'Open Sans', sans-serif;">
+                            Confirmer la demande
+                        </button>
+                    </div>
+                    <div class="tab-bar">
+                        <div class="tab-item">
+                            <span class="material-icons">today</span>
+                            Aujourd'hui
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">explore</span>
+                            Explorer
+                        </div>
+                        <div class="tab-item active">
+                            <span class="material-icons">support_agent</span>
+                            Demander
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">person</span>
+                            Mon Séjour
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 7: Onglet MON SÉJOUR -->
+    <section class="slide">
+        <div class="content-wrapper">
+            <h2>Onglet MON SÉJOUR - Hub Personnel</h2>
+            <p class="subtitle">Toutes les informations et réservations du client</p>
+
+            <div class="phone-container">
+                <div class="phone-mock">
+                    <div class="phone-screen">
+                        <div class="phone-header" style="background: #A0B4BF;">
+                            <img src="Projects/Le-Sultan-App/photos/logo.png" alt="Le Sultan" style="width: 100px; height: auto; margin-bottom: 15px;">
+                            <h3 style="font-family: 'Playfair Display', serif;">Mon Séjour au Sultan</h3>
+                            <p style="font-family: 'Open Sans', sans-serif;">Chambre 347 • 7 nuits</p>
+                        </div>
+
+                        <div class="card" style="background: linear-gradient(135deg, #080F0F, #A52422); color: white;">
+                            <h4 style="color: white; margin-bottom: 15px; font-family: 'Playfair Display', serif;">Mes Informations</h4>
+                            <div style="display: grid; gap: 12px;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span>Check-in :</span>
+                                    <strong>12 Janvier 2026</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span>Check-out :</span>
+                                    <strong>19 Janvier 2026</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span>Durée :</span>
+                                    <strong>7 nuits (Jour 3)</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span>Chambre :</span>
+                                    <strong>347 - Vue Mer</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span>Formule :</span>
+                                    <strong>Demi-Pension</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Playfair Display', serif;">Mes Réservations</h4>
+                            <div class="schedule-item">
+                                <div class="schedule-icon" style="background: #A52422;">
+                                    <span class="material-icons">restaurant</span>
+                                </div>
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Restaurant Sakura</h6>
+                                    <p>Ce soir, 19h30 • 2 personnes</p>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-icon" style="background: #A0B4BF;">
+                                    <span class="material-icons">spa</span>
+                                </div>
+                                <div class="schedule-text">
+                                    <h6 style="font-family: 'Playfair Display', serif;">Massage Bien-être</h6>
+                                    <p>Demain, 15h00 • 60 min</p>
+                                </div>
+                            </div>
+                            <button style="width: 100%; padding: 10px; background: white; border: 1px solid #A0B4BF; color: #A52422; border-radius: 8px; font-size: 13px; margin-top: 10px;">
+                                + Nouvelle réservation
+                            </button>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Playfair Display', serif;">Ma Formule Demi-Pension</h4>
+                            <div style="font-size: 13px; line-height: 1.8; color: #080F0F;">
+                                <strong style="color: #4caf50;">✓ Inclus :</strong><br>
+                                • Petit-déjeuner buffet<br>
+                                • Dîner buffet ou à la carte<br>
+                                • WiFi gratuit<br>
+                                • Activités & animations<br>
+                                • Accès spa (piscine intérieure)<br><br>
+                                <strong style="color: #f44336;">✗ Non inclus :</strong><br>
+                                • Boissons aux repas<br>
+                                • Bouteilles d'eau<br>
+                                • Snacks entre repas
+                            </div>
+                            <button style="width: 100%; padding: 12px; background: #A0B4BF; color: white; border: none; border-radius: 8px; font-size: 14px; margin-top: 15px; font-weight: 600;">
+                                Passer en Tout Compris
+                            </button>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Playfair Display', serif;">Accès WiFi</h4>
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 10px;">
+                                <div style="margin-bottom: 12px;">
+                                    <div style="font-size: 12px; color: #898989; margin-bottom: 4px;">Réseau</div>
+                                    <div style="font-size: 16px; font-weight: 600; color: #080F0F;">Le_Sultan_Guest</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 12px; color: #898989; margin-bottom: 4px;">Mot de passe</div>
+                                    <div style="font-size: 16px; font-weight: 600; color: #080F0F;">Sultan2026@347</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="font-family: 'Playfair Display', serif;">Galerie Photos</h4>
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                                <div style="aspect-ratio: 1; background: linear-gradient(135deg, #080F0F, #A52422); border-radius: 8px;"></div>
+                                <div style="aspect-ratio: 1; background: linear-gradient(135deg, #A0B4BF, #A52422); border-radius: 8px;"></div>
+                                <div style="aspect-ratio: 1; background: linear-gradient(135deg, #A0B4BF, #A0B4BF); border-radius: 8px;"></div>
+                            </div>
+                            <button style="width: 100%; padding: 10px; background: white; border: 1px solid #A0B4BF; color: #A52422; border-radius: 8px; font-size: 13px; margin-top: 10px;">
+                                Voir toutes les photos (24)
+                            </button>
+                        </div>
+
+                        <div class="card" style="background: #fff3cd;">
+                            <h4 style="color: #080F0F; font-family: 'Playfair Display', serif;">Check-out</h4>
+                            <p style="font-size: 13px; color: #080F0F; margin-bottom: 10px; font-family: 'Open Sans', sans-serif;">
+                                Départ le 19 Janvier avant 12h00
+                            </p>
+                            <button style="width: 100%; padding: 10px; background: #ffc107; color: #080F0F; border: none; border-radius: 8px; font-size: 13px; font-weight: 600;">
+                                Infos Check-out
+                            </button>
+                        </div>
+                    </div>
+                    <div class="tab-bar">
+                        <div class="tab-item">
+                            <span class="material-icons">today</span>
+                            Aujourd'hui
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">explore</span>
+                            Explorer
+                        </div>
+                        <div class="tab-item">
+                            <span class="material-icons">support_agent</span>
+                            Demander
+                        </div>
+                        <div class="tab-item active">
+                            <span class="material-icons">person</span>
+                            Mon Séjour
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 8: Personnalisation & Contexte -->
+    <section class="slide">
+        <div class="content-wrapper">
+            <h2>Personnalisation Intelligente</h2>
+            <p class="subtitle">Comment l'app s'adapte au profil de chaque client</p>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <span class="material-icons">person</span>
+                    <h3>Profil Client</h3>
+                    <ul class="feature-list">
+                        <li>Nom & prénom</li>
+                        <li>Numéro de chambre</li>
+                        <li>Formule (DP / TC)</li>
+                        <li>Dates de séjour</li>
+                        <li>Composition familiale (adultes, enfants, âges)</li>
+                        <li>Langue préférée</li>
+                        <li>Préférences alimentaires</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <span class="material-icons">settings</span>
+                    <h3>Adaptation Automatique</h3>
+                    <ul class="feature-list">
+                        <li>Contenu selon formule (infos bouteilles d'eau, etc.)</li>
+                        <li>Suggestions selon âge des enfants</li>
+                        <li>Langue interface (FR, EN, DE, AR)</li>
+                        <li>Horaires selon heure locale</li>
+                        <li>Météo en temps réel</li>
+                        <li>Progression séjour (Jour X de Y)</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <span class="material-icons">history</span>
+                    <h3>Apprentissage Comportemental</h3>
+                    <ul class="feature-list">
+                        <li>Mémorisation des demandes fréquentes</li>
+                        <li>Restaurants favoris</li>
+                        <li>Activités préférées</li>
+                        <li>Horaires habituels</li>
+                        <li>Suggestions personnalisées basées sur historique</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 40px;">
+                <h3 style="color: #A52422; margin-bottom: 15px;">Exemple de Personnalisation</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Contexte</th>
+                            <th>Famille avec enfants 6-8 ans</th>
+                            <th>Couple sans enfants</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Écran d'accueil</strong></td>
+                            <td>Priorité infos Club Enfants, TATA, animations famille</td>
+                            <td>Priorité spa, restaurants gastronomiques, excursions</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Suggestions</strong></td>
+                            <td>"Chasse au trésor à 10h", "Poney à 16h"</td>
+                            <td>"Massage duo disponible", "Soirée romantique"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Actions rapides</strong></td>
+                            <td>Serviettes, Taxi, Club Enfants, Aide</td>
+                            <td>Serviettes, Réserver spa, Taxi, Excursions</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Formule DP</strong></td>
+                            <td colspan="2">Rappel : "Bouteilles d'eau non incluses (disponibles bar piscine)"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Formule TC</strong></td>
+                            <td colspan="2">Message : "Profitez de toutes les boissons comprises !"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 9: Notifications Push -->
+    <section class="slide">
+        <div class="content-wrapper">
+            <h2>Système de Notifications Push</h2>
+            <p class="subtitle">Communication proactive et contextuelle</p>
+
+            <div class="wireframe-grid">
+                <div class="wireframe-box">
+                    <h4><span class="material-icons" style="font-size: 1em; vertical-align: middle; color: #A52422;">schedule</span> Notifications Temporelles</h4>
+                    <ul class="feature-list">
+                        <li>30 min avant activité réservée</li>
+                        <li>Rappel fin de petit-déjeuner (30 min avant)</li>
+                        <li>Programme du jour (8h00)</li>
+                        <li>Événements spéciaux (soirées thématiques)</li>
+                    </ul>
+                    <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin-top: 15px; border-left: 4px solid #A0B4BF;">
+                        <strong>Exemple :</strong><br>
+                        "<span class="material-icons" style="font-size: 1em; vertical-align: middle; color: #A52422;">wb_sunny</span> Bonjour Sarah ! Club Enfants dans 30 min - Chasse au trésor avec TATA"
+                    </div>
+                </div>
+
+                <div class="wireframe-box">
+                    <h4><span class="material-icons" style="font-size: 1em; vertical-align: middle; color: #A52422;">location_on</span> Notifications Géolocalisées</h4>
+                    <ul class="feature-list">
+                        <li>Arrivée à la plage → "Bar plage ouvert"</li>
+                        <li>Passage devant spa → "Massage disponible maintenant"</li>
+                        <li>Proche piscine → "Aquagym dans 15 min"</li>
+                    </ul>
+                    <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin-top: 15px; border-left: 4px solid #A0B4BF;">
+                        <strong>Note :</strong><br>
+                        Optionnel • Nécessite permission géolocalisation
+                    </div>
+                </div>
+
+                <div class="wireframe-box">
+                    <h4><span class="material-icons" style="font-size: 1em; vertical-align: middle; color: #4caf50;">check_circle</span> Notifications de Service</h4>
+                    <ul class="feature-list">
+                        <li>Demande reçue</li>
+                        <li>Personnel assigné</li>
+                        <li>En route (ETA 5 min)</li>
+                        <li>Service complété</li>
+                    </ul>
+                    <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin-top: 15px; border-left: 4px solid #4caf50;">
+                        <strong>Exemple :</strong><br>
+                        "<span class="material-icons" style="font-size: 1em; vertical-align: middle; color: #4caf50;">check</span> Vos serviettes arrivent dans 5 minutes"
+                    </div>
+                </div>
+
+                <div class="wireframe-box">
+                    <h4><span class="material-icons" style="font-size: 1em; vertical-align: middle; color: #A52422;">lightbulb</span> Notifications Suggérées</h4>
+                    <ul class="feature-list">
+                        <li>Météo favorable → "Parfait pour la plage !"</li>
+                        <li>Restaurant peu fréquenté → "Le Pirate disponible sans réservation"</li>
+                        <li>Activité adaptée aux enfants → "Poney à 16h - Vos enfants vont adorer"</li>
+                    </ul>
+                    <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin-top: 15px; border-left: 4px solid #ffc107;">
+                        <strong>Fréquence :</strong><br>
+                        Max 2-3 par jour pour éviter saturation
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 30px;">
+                <h3 style="color: #A52422; margin-bottom: 15px; font-family: 'Playfair Display', serif;">Paramètres de Notification</h3>
+                <p>Les clients peuvent personnaliser leurs préférences :</p>
+                <ul class="feature-list">
+                    <li>Activer/désactiver par catégorie</li>
+                    <li>Heures silencieuses (ex: 22h-8h)</li>
+                    <li>Fréquence (peu / normale / fréquente)</li>
+                    <li>Langue des notifications</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 10: Parcours d'Onboarding -->
+    <section class="slide">
+        <div class="content-wrapper">
+            <h2>Expérience d'Onboarding</h2>
+            <p class="subtitle">Première utilisation lors du check-in</p>
+
+            <div class="phone-container">
+                <!-- Écran 1: Bienvenue -->
+                <div class="phone-mock">
+                    <div class="phone-screen" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+                        <div style="width: 140px; height: 140px; background: #080F0F; border-radius: 30px; display: flex; align-items: center; justify-content: center; margin-bottom: 30px; padding: 20px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 131 123.46" style="width: 100%; height: auto;"><defs><style>.cls-1{fill:#fff;}</style></defs><g><g><polygon class="cls-1" points="65.85 15.61 81.28 15.61 81.28 25.48 65.85 15.61"/><polygon class="cls-1" points="50.12 15.61 53.6 15.61 81.28 33.62 81.28 40.71 65.7 50.66 50.12 40.65 50.12 31.12 65.7 41.13 71.89 36.89 50.12 22.77 50.12 15.61"/><rect class="cls-1" x="50.12" y="12.82" width="31.16" height="1.4"/><path class="cls-1" d="M73.85,6.45A2.77,2.77,0,1,1,70.11,5v-.1h-.06L65.78,0,61.29,4.89v0a2.77,2.77,0,1,1-3.8,2.57,2.85,2.85,0,0,1,.19-1h0L50.12,3.24v8.18H81.28v-8Z"/><path class="cls-1" d="M59.59,72.88v.23a.89.89,0,0,0-1,1v5.26c0,.9.61,1.35,1.82,1.35a3.59,3.59,0,0,0,1.19-.18,2.19,2.19,0,0,0,.94-.66,2.42,2.42,0,0,0,.53-1.26h.21L63.13,81h-7v-.21c.66,0,1-.33,1-1v-5.6a.88.88,0,0,0-1-1v-.23Z"/><path class="cls-1" d="M74.61,72.88l.12,1.93-.22,0a1.67,1.67,0,0,0-1.92-1.71h-2v3.36h1a1.05,1.05,0,0,0,1.18-1.21H73V78h-.22c0-.82-.39-1.23-1.18-1.23h-1v2.64c0,.9.6,1.35,1.81,1.35,1.7,0,2.59-.7,2.66-2.10l.2,0L75.11,81h-7v-.22a.91.91,0,0,0,1-1v-5.6a.87.87,0,0,0-1-1v-.23Z"/></g></g></svg>
+                        </div>
+                        <h2 style="font-family: 'Playfair Display', serif; font-size: 28px; color: #080F0F; margin-bottom: 15px;">Bienvenue au Sultan</h2>
+                        <p style="font-family: 'Open Sans', sans-serif; font-size: 16px; color: #494949; line-height: 1.6; max-width: 250px; margin-bottom: 40px;">
+                            Votre compagnon de séjour pour profiter pleinement de votre expérience
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Écran 2: Informations -->
+                <div class="phone-mock">
+                    <div class="phone-screen" style="padding-top: 60px;">
+                        <div style="text-align: center; margin-bottom: 40px;">
+                            <div style="width: 80px; height: 80px; background: #f0f4ff; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                                <span class="material-icons" style="font-size: 40px; color: #A52422;">badge</span>
+                            </div>
+                            <h3 style="font-size: 22px; color: #080F0F; margin-bottom: 10px; font-family: 'Playfair Display', serif;">Vos Informations</h3>
+                            <p style="font-size: 14px; color: #898989; font-family: 'Open Sans', sans-serif;">Personnalisons votre expérience</p>
+                        </div>
+
+                        <div class="card">
+                            <div style="margin-bottom: 20px;">
+                                <label style="font-size: 13px; color: #898989; display: block; margin-bottom: 8px;">Numéro de chambre</label>
+                                <input type="text" placeholder="347" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px;">
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <label style="font-size: 13px; color: #898989; display: block; margin-bottom: 8px;">Nom</label>
+                                <input type="text" placeholder="Sarah" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px;">
+                            </div>
+                            <div>
+                                <label style="font-size: 13px; color: #898989; display: block; margin-bottom: 8px;">Langue préférée</label>
+                                <select style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px;">
+                                    <option>Français</option>
+                                    <option>English</option>
+                                    <option>Deutsch</option>
+                                    <option>العربية</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Écran 3: Préférences -->
+                <div class="phone-mock">
+                    <div class="phone-screen" style="padding-top: 60px;">
+                        <div style="text-align: center; margin-bottom: 40px;">
+                            <div style="width: 80px; height: 80px; background: #f0f4ff; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                                <span class="material-icons" style="font-size: 40px; color: #A52422;">family_restroom</span>
+                            </div>
+                            <h3 style="font-size: 22px; color: #080F0F; margin-bottom: 10px; font-family: 'Playfair Display', serif;">Composez votre groupe</h3>
+                            <p style="font-size: 14px; color: #898989; font-family: 'Open Sans', sans-serif;">Pour des suggestions adaptées</p>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="margin-bottom: 15px; font-family: 'Playfair Display', serif;">Qui vous accompagne ?</h4>
+                            <div style="display: flex; align-items: center; justify-content: space-between; padding: 15px; background: #f8f9fa; border-radius: 10px; margin-bottom: 15px;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <span class="material-icons" style="color: #A52422;">person</span>
+                                    <span>Adultes</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <button style="width: 35px; height: 35px; background: white; border: 2px solid #A0B4BF; border-radius: 50%; color: #A52422; font-size: 20px;">-</button>
+                                    <span style="font-size: 20px; font-weight: 600; min-width: 30px; text-align: center;">2</span>
+                                    <button style="width: 35px; height: 35px; background: #A0B4BF; border: none; border-radius: 50%; color: white; font-size: 20px;">+</button>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; justify-content: space-between; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <span class="material-icons" style="color: #A52422;">child_care</span>
+                                    <span>Enfants</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <button style="width: 35px; height: 35px; background: white; border: 2px solid #A0B4BF; border-radius: 50%; color: #A52422; font-size: 20px;">-</button>
+                                    <span style="font-size: 20px; font-weight: 600; min-width: 30px; text-align: center;">2</span>
+                                    <button style="width: 35px; height: 35px; background: #A0B4BF; border: none; border-radius: 50%; color: white; font-size: 20px;">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h4 style="margin-bottom: 15px; font-family: 'Playfair Display', serif;">Âge des enfants</h4>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                <input type="number" placeholder="Enfant 1" style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 14px;">
+                                <input type="number" placeholder="Enfant 2" style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 14px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Écran 4: Prêt ! -->
+                <div class="phone-mock">
+                    <div class="phone-screen" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, #080F0F, #A52422);">
+                        <div style="width: 100px; height: 100px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 30px;">
+                            <span class="material-icons" style="font-size: 50px; color: #A52422;">check_circle</span>
+                        </div>
+                        <h2 style="font-size: 28px; color: white; margin-bottom: 15px;">Tout est Prêt !</h2>
+                        <p style="font-size: 16px; color: rgba(255,255,255,0.9); line-height: 1.6; max-width: 280px; margin-bottom: 40px; font-family: 'Open Sans', sans-serif;">
+                            Votre séjour au Sultan commence maintenant. Profitez de chaque instant !
+                        </p>
+                        <p style="font-size: 14px; color: rgba(255,255,255,0.8);">
+                            💡 Conseil : Activez les notifications pour ne rien manquer
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Continuer avec plus de slides... -->
+    <!-- SLIDE 11-20 à ajouter selon besoins -->
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const currentSlideEl = document.getElementById('current-slide');
+        const totalSlidesEl = document.getElementById('total-slides');
+
+        totalSlidesEl.textContent = slides.length;
+
+        let currentSlide = 1;
+        const updateSlideCounter = () => {
+            const scrollPosition = window.scrollY;
+            const windowHeight = window.innerHeight;
+            const newSlide = Math.floor(scrollPosition / windowHeight) + 1;
+
+            if (newSlide !== currentSlide && newSlide <= slides.length) {
+                currentSlide = newSlide;
+                currentSlideEl.textContent = currentSlide;
+            }
+        };
+
+        window.addEventListener('scroll', updateSlideCounter);
+    </script>
+</body>
+</html>
